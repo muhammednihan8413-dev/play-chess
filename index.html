@@ -1,0 +1,46 @@
+<script>
+  const board = document.getElementById("board");
+  let selectedIndex = null;
+
+  const pieces = [
+    "♜","♞","♝","♛","♚","♝","♞","♜",
+    "♟","♟","♟","♟","♟","♟","♟","♟",
+    "","","","","","","","",
+    "","","","","","","","",
+    "","","","","","","","",
+    "","","","","","","","",
+    "♙","♙","♙","♙","♙","♙","♙","♙",
+    "♖","♘","♗","♕","♔","♗","♘","♖"
+  ];
+
+  const squares = [];
+
+  for (let i = 0; i < 64; i++) {
+    const square = document.createElement("div");
+    square.className =
+      "square " +
+      ((Math.floor(i / 8) + i) % 2 === 0 ? "white" : "black");
+    square.textContent = pieces[i];
+
+    square.addEventListener("click", () => {
+      // clear all highlights
+      squares.forEach(s => s.style.outline = "none");
+
+      if (selectedIndex === null) {
+        // select a piece
+        if (square.textContent !== "") {
+          selectedIndex = i;
+          square.style.outline = "3px solid red";
+        }
+      } else {
+        // move piece
+        squares[i].textContent = squares[selectedIndex].textContent;
+        squares[selectedIndex].textContent = "";
+        selectedIndex = null;
+      }
+    });
+
+    squares.push(square);
+    board.appendChild(square);
+  }
+</script>
