@@ -1,20 +1,73 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Chess Test</title>
+  <meta charset="UTF-8">
+  <title>Chess</title>
   <style>
     body {
-      background: white;
-      color: black;
-      font-size: 24px;
-      text-align: center;
-      padding-top: 50px;
-      font-family: Arial;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #121212;
     }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      width: 320px;
+      height: 320px;
+      border: 4px solid #333;
+    }
+    .square {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 28px;
+      user-select: none;
+    }
+    .white { background: #f0d9b5; }
+    .black { background: #b58863; }
+    .selected { outline: 3px solid red; }
   </style>
 </head>
 <body>
-  IT WORKS 🎉<br>
-  GitHub Pages is working!
+  <div class="board" id="board"></div>
+  <script>
+    const board = document.getElementById("board");
+    let selected = null;
+
+    const pieces = [
+      "♜","♞","♝","♛","♚","♝","♞","♜",
+      "♟","♟","♟","♟","♟","♟","♟","♟",
+      "","","","","","","","",
+      "","","","","","","","",
+      "","","","","","","","",
+      "","","","","","","","",
+      "♙","♙","♙","♙","♙","♙","♙","♙",
+      "♖","♘","♗","♕","♔","♗","♘","♖"
+    ];
+
+    for (let i = 0; i < 64; i++) {
+      const sq = document.createElement("div");
+      sq.className =
+        "square " + ((Math.floor(i / 8) + i) % 2 === 0 ? "white" : "black");
+      sq.textContent = pieces[i];
+
+      sq.addEventListener("click", () => {
+        document.querySelectorAll(".square").forEach(s => s.classList.remove("selected"));
+        if (selected === null && sq.textContent !== "") {
+          selected = sq;
+          sq.classList.add("selected");
+        } else if (selected) {
+          sq.textContent = selected.textContent;
+          selected.textContent = "";
+          selected = null;
+        }
+      });
+
+      board.appendChild(sq);
+    }
+  </script>
 </body>
 </html>
